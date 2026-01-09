@@ -1,0 +1,126 @@
+{
+  "name": "E-Commerce Microservices",
+  "description": "Production microservices architecture for e-commerce platform",
+  "services": [
+    {
+      "name": "api-gateway",
+      "type": "API",
+      "environment": "production",
+      "version": "2.1.0"
+    },
+    {
+      "name": "user-service",
+      "type": "API",
+      "environment": "production",
+      "version": "1.5.2"
+    },
+    {
+      "name": "payment-service",
+      "type": "API",
+      "environment": "production",
+      "version": "3.0.1"
+    },
+    {
+      "name": "order-service",
+      "type": "API",
+      "environment": "production",
+      "version": "2.3.0"
+    },
+    {
+      "name": "notification-service",
+      "type": "API",
+      "environment": "production",
+      "version": "1.2.0"
+    },
+    {
+      "name": "postgres-db",
+      "type": "DATABASE",
+      "environment": "production",
+      "version": "15.2"
+    },
+    {
+      "name": "redis-cache",
+      "type": "CACHE",
+      "environment": "production",
+      "version": "7.0"
+    },
+    {
+      "name": "kafka-queue",
+      "type": "MESSAGE_QUEUE",
+      "environment": "production",
+      "version": "3.5.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "api-gateway",
+      "to": "user-service",
+      "type": "HTTP",
+      "timeoutMs": 5000,
+      "critical": true
+    },
+    {
+      "from": "api-gateway",
+      "to": "payment-service",
+      "type": "HTTP",
+      "timeoutMs": 10000,
+      "critical": true
+    },
+    {
+      "from": "api-gateway",
+      "to": "order-service",
+      "type": "HTTP",
+      "timeoutMs": 8000,
+      "critical": true
+    },
+    {
+      "from": "user-service",
+      "to": "payment-service",
+      "type": "HTTP",
+      "timeoutMs": 5000,
+      "critical": true
+    },
+    {
+      "from": "user-service",
+      "to": "order-service",
+      "type": "HTTP",
+      "timeoutMs": 5000,
+      "critical": false
+    },
+    {
+      "from": "payment-service",
+      "to": "postgres-db",
+      "type": "DATABASE",
+      "timeoutMs": 3000,
+      "critical": true
+    },
+    {
+      "from": "order-service",
+      "to": "postgres-db",
+      "type": "DATABASE",
+      "timeoutMs": 3000,
+      "critical": true
+    },
+    {
+      "from": "user-service",
+      "to": "redis-cache",
+      "type": "CACHE",
+      "timeoutMs": 1000,
+      "critical": false
+    },
+    {
+      "from": "order-service",
+      "to": "kafka-queue",
+      "type": "MESSAGE_QUEUE",
+      "timeoutMs": 2000,
+      "critical": false
+    },
+    {
+      "from": "kafka-queue",
+      "to": "notification-service",
+      "type": "MESSAGE_QUEUE",
+      "timeoutMs": 5000,
+      "critical": false
+    }
+  ]
+}

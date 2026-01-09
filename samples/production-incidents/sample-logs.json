@@ -1,0 +1,82 @@
+[
+  {
+    "timestamp": "2024-01-15T10:00:00.000Z",
+    "service": "user-service",
+    "level": "INFO",
+    "message": "Processing user request",
+    "correlationId": "req-12345"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:01.000Z",
+    "service": "user-service",
+    "level": "INFO",
+    "message": "Calling payment-service",
+    "correlationId": "req-12345",
+    "traceId": "trace-abc123"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:02.000Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Database connection timeout",
+    "errorType": "TimeoutException",
+    "correlationId": "req-12345",
+    "traceId": "trace-abc123",
+    "stackTrace": "java.sql.SQLTimeoutException: Connection timeout\n  at com.payment.Database.connect(Database.java:45)\n  at com.payment.Service.process(Service.java:123)"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:03.000Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Failed to process payment",
+    "errorType": "PaymentException",
+    "correlationId": "req-12345",
+    "traceId": "trace-abc123"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:04.000Z",
+    "service": "user-service",
+    "level": "ERROR",
+    "message": "Payment service unavailable",
+    "errorType": "ServiceUnavailableException",
+    "correlationId": "req-12345",
+    "traceId": "trace-abc123"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:05.000Z",
+    "service": "api-gateway",
+    "level": "WARN",
+    "message": "Request failed: 503 Service Unavailable",
+    "correlationId": "req-12345"
+  },
+  {
+    "timestamp": "2024-01-15T10:01:00.000Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Database connection pool exhausted",
+    "errorType": "PoolExhaustedException",
+    "stackTrace": "java.sql.SQLException: Connection pool exhausted\n  at com.payment.Database.getConnection(Database.java:78)"
+  },
+  {
+    "timestamp": "2024-01-15T10:01:30.000Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "OutOfMemoryError: Java heap space",
+    "errorType": "OutOfMemoryError",
+    "stackTrace": "java.lang.OutOfMemoryError: Java heap space\n  at java.util.Arrays.copyOf(Arrays.java:3210)\n  at java.util.ArrayList.grow(ArrayList.java:267)"
+  },
+  {
+    "timestamp": "2024-01-15T10:02:00.000Z",
+    "service": "notification-service",
+    "level": "WARN",
+    "message": "Payment service health check failed",
+    "correlationId": "health-check-001"
+  },
+  {
+    "timestamp": "2024-01-15T10:02:30.000Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Service crashed: OutOfMemoryError",
+    "errorType": "FatalError"
+  }
+]

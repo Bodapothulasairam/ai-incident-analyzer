@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: ai-incident-analyzer
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/incident_analyzer
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: incident-analyzer-group
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+openai:
+  api-key: ${OPENAI_API_KEY}
+  base-url: https://api.openai.com/v1
+  model: gpt-4
+  embedding-model: text-embedding-3-small
+  max-tokens: 4000
+  temperature: 0.3
+
+incident:
+  analysis:
+    correlation-window-seconds: 300
+    max-logs-per-batch: 1000
+    embedding-batch-size: 100
+
+logging:
+  level:
+    com.incidentanalyzer: INFO
+    org.springframework.web: INFO
+    org.hibernate: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
